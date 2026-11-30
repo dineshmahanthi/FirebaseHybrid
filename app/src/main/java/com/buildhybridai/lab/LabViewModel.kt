@@ -266,8 +266,20 @@ class LabViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
             publish(result)
+            logResult(result)
             _state.update { it.copy(running = false) }
         }
+    }
+
+    /** One line per finished test, so a run can be read back with `adb logcat -s HybridLab`. */
+    private fun logResult(result: LabResult) {
+        if (!BuildConfig.DEBUG) return
+        Log.i(
+            TAG,
+            "RESULT test=${result.test} mode=${result.mode} source=${result.source} " +
+                "failed=${result.failed} firstMs=${result.firstChunkMs} " +
+                "totalMs=${result.totalMs} output=${result.output.replace('\n', ' ').take(300)}"
+        )
     }
 
     private fun publish(result: LabResult) = _state.update { state ->
