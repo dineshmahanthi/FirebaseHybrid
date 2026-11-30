@@ -4,8 +4,14 @@
 build/
 *.apk
 
+# Xcode
+xcuserdata/
+DerivedData/
+.DS_Store
+
 # Machine-specific and private files (never publish these)
 local.properties
 google-services.json
+GoogleService-Info.plist
 *.jks
 *.keystore

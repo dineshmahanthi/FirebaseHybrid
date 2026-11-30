@@ -1,7 +1,10 @@
 # Hybrid Lab
 
-A test app for Firebase AI Logic hybrid inference on Android. Each result shows
-whether it ran **on the device** or **in the cloud**, and how long it took.
+A test app for Firebase AI Logic hybrid inference. Each result shows whether it
+ran **on the device** or **in the cloud**, and how long it took.
+
+This page covers the Android app. For the iPhone version, see
+[ios/README.md](ios/README.md).
 
 | Test | What it checks |
 |---|---|
